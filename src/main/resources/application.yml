@@ -47,6 +47,12 @@ spring:
             - Path=/api/goa-support/**
           filters:
             - StripPrefix=2
+        - id: goa-sandbox
+          uri: lb://goa-sandbox
+          predicates:
+            - Path=/api/goa-sandbox/**
+          filters:
+            - StripPrefix=2
       globalcors:
         corsConfigurations:
           '[/**]':
