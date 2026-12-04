@@ -1,6 +1,5 @@
 server:
   port: 8080
-  use-forward-headers: true
 
 info:
   app:
@@ -22,54 +21,57 @@ spring:
     default-property-inclusion: NON_NULL
   cloud:
     gateway:
-      routes:
-        - id: goa-user
-          uri: lb://goa-user
-          predicates:
-            - Path=/api/goa-user/**
-          filters:
-            - StripPrefix=2
-        - id: goa-engagement
-          uri: lb://goa-engagement
-          predicates:
-            - Path=/api/goa-engagement/**
-          filters:
-            - StripPrefix=2
-        - id: goa-billing
-          uri: lb://goa-billing
-          predicates:
-            - Path=/api/goa-billing/**
-          filters:
-            - StripPrefix=2
-        - id: goa-support
-          uri: lb://goa-support
-          predicates:
-            - Path=/api/goa-support/**
-          filters:
-            - StripPrefix=2
-        - id: goa-sandbox
-          uri: lb://goa-sandbox
-          predicates:
-            - Path=/api/goa-sandbox/**
-          filters:
-            - StripPrefix=2
-      globalcors:
-        corsConfigurations:
-          '[/**]':
-            allowedOrigins:
-              - "http://localhost:4200"
-              - "http://localhost:8080"
-              - "https://goa.miwupm.es"
-              - "https://gestion.ocanabogados.es"
-            allowedMethods:
-              - GET
-              - POST
-              - PUT
-              - PATCH
-              - DELETE
-              - OPTIONS
-            allowedHeaders: "*"
-            allowCredentials: true
+      server:
+        webflux:
+          trusted-proxies: '${GATEWAY_TRUSTED_PROXIES:127\.0\.0\.1}'
+          routes:
+            - id: goa-user
+              uri: lb://goa-user
+              predicates:
+                - Path=/api/goa-user/**
+              filters:
+                - StripPrefix=2
+            - id: goa-engagement
+              uri: lb://goa-engagement
+              predicates:
+                - Path=/api/goa-engagement/**
+              filters:
+                - StripPrefix=2
+            - id: goa-billing
+              uri: lb://goa-billing
+              predicates:
+                - Path=/api/goa-billing/**
+              filters:
+                - StripPrefix=2
+            - id: goa-support
+              uri: lb://goa-support
+              predicates:
+                - Path=/api/goa-support/**
+              filters:
+                - StripPrefix=2
+            - id: goa-sandbox
+              uri: lb://goa-sandbox
+              predicates:
+                - Path=/api/goa-sandbox/**
+              filters:
+                - StripPrefix=2
+          globalcors:
+            corsConfigurations:
+              '[/**]':
+                allowedOrigins:
+                  - "http://localhost:4200"
+                  - "http://localhost:8080"
+                  - "https://goa.miwupm.es"
+                  - "https://gestion.ocanabogados.es"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - PATCH
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders: "*"
+                allowCredentials: true
 
 management:
   endpoints:
