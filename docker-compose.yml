@@ -2,10 +2,10 @@ services:
   goa-gateway:
     build: .
     ports: ["8080:8080"]
-    environment:
-      JAVA_OPTS: "-Xms64m -Xmx384m"
-      EUREKA_CLIENT_SERVICE-URL_DEFAULTZONE: http://host.docker.internal:8761/eureka/
     mem_limit: 512m
+    memswap_limit: 1024m
+    environment:
+      EUREKA_CLIENT_SERVICE-URL_DEFAULTZONE: http://host.docker.internal:8761/eureka/
     networks: [goa]
     extra_hosts: ["host.docker.internal:host-gateway"]
 

@@ -1,7 +1,9 @@
 spring:
   cloud:
     gateway:
-      enabled: false
+      server:
+        webflux:
+          enabled: false
 eureka:
   client:
     enabled: false
