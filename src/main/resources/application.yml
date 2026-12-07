@@ -43,6 +43,12 @@ spring:
                 - Path=/api/goa-billing/**
               filters:
                 - StripPrefix=2
+            - id: goa-crm
+              uri: lb://goa-crm
+              predicates:
+                - Path=/api/goa-crm/**
+              filters:
+                - StripPrefix=2
             - id: goa-support
               uri: lb://goa-support
               predicates:
