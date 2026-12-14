@@ -47,9 +47,9 @@ jobs:
       - name: 🚀 Deploy on AWS Lightsail
         uses: appleboy/ssh-action@v1.2.5
         with:
-          host: ${{ secrets.AWS_LIGHTSAIL_IP_STAGING }}
-          username: ${{ secrets.AWS_LIGHTSAIL_USER_STAGING }}
-          key: ${{ secrets.AWS_LIGHTSAIL_SSH_KEY_STAGING }}
+          host: 34.250.130.61
+          username: ubuntu
+          key: ${{ secrets.AWS_LIGHTSAIL_SSH_KEY }}
           script: |
             set -e
             echo ${{ secrets.GHCR_PERSONAL_ACCESS_TOKEN }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
@@ -66,6 +66,9 @@ jobs:
               -p 8080:8080 \
               --network goa \
               -e SPRING_PROFILES_ACTIVE=prod \
+              -e GOA_ENV=staging \
+              -e AWS_ACCESS_KEY_ID="${{ secrets.AWS_SSM_ACCESS_KEY_ID_STAGING }}" \
+              -e AWS_SECRET_ACCESS_KEY="${{ secrets.AWS_SSM_SECRET_ACCESS_KEY_STAGING }}" \
               -e GATEWAY_TRUSTED_PROXIES="\Q${proxy_ip}\E" \
               ghcr.io/${{ env.REPOSITORY }}:latest
 
